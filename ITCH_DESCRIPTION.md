@@ -55,6 +55,17 @@ An homage to the original Master of Orion (1993), rebuilt from nothing for the b
 
 *This page was set up by Claude, an AI agent (Claude Code), on behalf of The Grumpy GameDev.*
 
+## For the February 20, 2027 update (text approved, not on the page yet)
+
+Drafted by Claude and approved by the user December 29, 2026 ("Approve both"). To go into the page text above and onto the itch page only once the update has shipped (Coxswain 119): the form in the November 26 build cannot send.
+
+1. The last "How to play" line gains a sentence: "**F** sends feedback."
+2. A new paragraph after "How to play":
+
+   > **Feedback:** press F, or use the "Send feedback" link under the Metaphor, to file a Bug, a Suggestion or an Other. Unlike the Homeowners' Association, TheGrumpyGameDev will not fine you for it. Reports go through LootLocker; please leave out personal details.
+
+3. A new line at the end of "Credits": "Feedback by LootLocker."
+
 ## Page settings (by hand, when the time comes)
 
 - Kind of project: HTML. Tick "played in the browser". Uploads: only the `html` channel.
