@@ -6,7 +6,7 @@ Drafted November 10, 2026. `DESIGN.md` is the specification; this file is how it
 
 1. **The neighbourhood** (this plan): the smallest galaxy, you and two rivals, the whole explore, expand, exploit loop, tactical combat and invasion, the Clubhouse and its moth, and the HOA council's complaints and vote. A game you can win, lose and be elected in.
 2. **The paperwork** (planned November 12, 2026, complete November 15, 2026; see "Slice 2" below). Diplomacy (treaties, trade, tribute, threats), spies (steal, sabotage, frame), bylaws, the presidency's duties in full, all ten races offered, random events.
-3. **The subdivision** (planned November 15, 2026; see "Slice 3" below). Four cluster sizes up to huge, up to six empires, five difficulty levels, the rivals' personalities, a smarter computer player and its balance pass. Still Pages only: sound, the cover and itch.io are left for a later decision (the user's choice, November 15, 2026).
+3. **The subdivision** (planned November 15, 2026; see "Slice 3" below). Four cluster sizes up to huge, up to six empires, five difficulty levels, the rivals' personalities, a smarter computer player and its balance pass. Complete November 18, 2026. Sound, the cover and itch.io were left out of the slice (the user's choice, November 15, 2026) and done afterwards; see "The release" below.
 
 ## Slice 1: the neighbourhood
 
@@ -246,11 +246,11 @@ The goal is someone knocked out in a fair share of simulated games (none so far,
 The user chose: **sound made in the Anvil**, **a real cover drawn by Claude**, and **prepare the itch.io release and book a day** (nothing goes to itch until the user says "ship").
 - **Sound:** eleven effects made in the Anvil (`assets/anvil/world.json`; WAVs in `assets/sfx/`, copied into the build): a blip for moves, open and close for screens, confirm, a doorbell for the end of the turn, a battle thud, a gavel for the HOA, a tune for a colony settled or taken and one for a colony lost, and a win and a lose tune. `sounds.odin` picks one per command or tap by comparing the game before and after (nothing saved; no save version change). M or "Sound" under the screen turns it off and on. **Claude's choices, not yet reviewed:** the eleven sounds and what plays each; M as the key; the volumes.
 - **Cover:** `tools/make_cover.py` draws the title over a corner of the cluster: yer green Golf Carts and Carpool on a dotted route to a rival's star with a red Monster Truck and Pickup, the very large space moth at the porch light, a Moving Van, a wormhole, "Everybody hates you." **Claude's composition, not yet reviewed.**
-- **itch.io:** page copy and the launch devlog drafted (`ITCH_DESCRIPTION.md`, `devlog/20261126/devlog.md`); first release booked in Coxswain for November 26, 2026 (the next free day); `tools/ship.sh` dry run only. The page itself does not exist yet. Sound and cover live on Pages November 19, 2026 at the user's word.
+- **itch.io:** page copy and the launch devlog drafted (`ITCH_DESCRIPTION.md`, `devlog/20261126/devlog.md`); first release booked in Coxswain for November 26, 2026 (the next free day); `tools/ship.sh` dry run only. **Shipped November 26, 2026** (Coxswain ship 33, build 2506154): the page is public and the launch devlog posted. Sound and cover live on Pages November 19, 2026 at the user's word.
 
 ## Open for slice 3
 
 - Reviewed November 18, 2026 (Decided 7 to 9): every choice of steps 1 to 9, the new-game screen's text, the difficulty names, and the tempers' and aims' lines.
 - Reviewed November 19, 2026 (Decided 10): step 10's giveaways, every choice kept.
 - Keys checked November 19, 2026, nothing to change: slice 3 added no new key. The new-game screen and paging the rivals (the desk's To row, the Watch's Rival row) use the pattern every list screen already had: Up/Down pick a row, Left/Right change it, Enter/OK acts, Escape/Back goes back. P, W, R and T do nothing on the new-game screen, and F still opens feedback everywhere. Taps work on the new-game rows (a second tap on a value's left or right half changes it), and the touch pads and the gamepad send the same commands. The screen hints and the manual say the same.
-- Sound, the cover and itch.io, for a later decision.
+- Sound, the cover and itch.io: done, see "The release" above. Claude's sounds, M key, volumes and cover are still not reviewed.

@@ -1,6 +1,6 @@
 # Cluster Conquerors of SPLORR!! is on itch.io
 
-*Draft for November 26, 2026 (not for the post: this line). Post type: Major update or launch. For the picture, use itch's hosted copy of the page's `01-map.png` screenshot once the page has it (compare it by checksum with `assets/screenshots/01-map.png`). Not approved by the user yet.*
+*Published November 26, 2026 (not for the post: this line): https://thegrumpygamedev.itch.io/cluster-conquerors-of-splorr/devlog/1808176/cluster-conquerors-of-splorr-is-on-itchio. Post type: Major update or launch. Picture: itch's hosted copy of the page's `01-map.png` screenshot.*
 
 Cluster Conquerors of SPLORR!! has been playable on GitHub Pages since November 10. It is finished, and today it gets a page here too.
 
