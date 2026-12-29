@@ -60,10 +60,9 @@
 	const canvas = document.getElementById("screen");
 	const ctx = canvas.getContext("2d");
 
-	// Feedback through the shared SPLORR!! LootLocker kit. The LootLocker game for this Metaphor is not set up
-	// yet (the user's console setup: Guest Login, CORS Allowlist, a Game feedback category); until domain and
-	// key are filled in, the form opens but cannot send.
-	const ll = LootLocker({ domain: "", key: "", version: "0.0.1", idKey: "ccos-ll-player" });
+	// Feedback through the shared SPLORR!! LootLocker kit (LootLocker game 109899, set up December 29, 2026).
+	// The key is the public client key, not a secret.
+	const ll = LootLocker({ domain: "https://3n4h98jx.api.lootlocker.io", key: "dev_932f713372414b9dafa574496efb9659", version: "1.0.0", idKey: "ccos-ll-player" });
 	const feedback = ll.feedbackDialog({ game: "Cluster Conquerors of SPLORR!!" });
 	document.getElementById("feedback-link").addEventListener("click", (e) => { e.preventDefault(); feedback.open(); });
 
