@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Prepares the itch.io html build: tests, a size-optimised web build, a zip. Pushes ONLY with --push.
 # Never commits, never deletes anything but its own zip. Usage: tools/ship.sh [--push]
-# There is no itch.io page yet; the target below is the expected slug, to confirm with the user
-# before the first push (one ship a day, booked through Coxswain).
+# The page is live since November 26, 2026. One ship a day, booked through Coxswain, only on the user's word.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TARGET="thegrumpygamedev/cluster-conquerors-of-splorr:html"

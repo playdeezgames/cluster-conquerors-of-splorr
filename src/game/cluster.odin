@@ -351,16 +351,6 @@ is_home :: proc(g: ^Game, star: int) -> bool {
 	return false
 }
 
-// The star at a cell, or NO_STAR.
-star_at :: proc(g: ^Game, x, y: int) -> int {
-	for i in 0 ..< g.star_count {
-		if g.stars[i].x == x && g.stars[i].y == y {
-			return i
-		}
-	}
-	return NO_STAR
-}
-
 // The star nearest a cell within `reach` cells (Chebyshev), or NO_STAR. For clicks and taps, which
 // need not land exactly on the star.
 star_near :: proc(g: ^Game, x, y, reach: int) -> int {

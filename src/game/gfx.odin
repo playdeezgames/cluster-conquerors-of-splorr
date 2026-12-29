@@ -2,8 +2,6 @@
 // Urizen 1-bit tileset by vurmux, https://vurmux.itch.io/urizen-onebit-tileset, CC0 1.0.
 package game
 
-GFX_COUNT :: 17
-
 // One 12x12 mask per picture, one bit per pixel: bit (y*12 + x) of the three u64s, 48 bits each.
 GFX := [17][3]u64{
 	{0x248404040000, 0x0E0BFA0E0040, 0x040404248040}, // Star (79, 21)
