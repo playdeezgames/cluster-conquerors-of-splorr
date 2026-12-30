@@ -15,6 +15,22 @@
 	}
 	footer { margin-top: 4px; text-align: center; max-width: 96vw; line-height: 1.3; }
 	footer a { color: #aaa; }
+	/* The menu (H, or "H: menu" at the top right of the screen): help, credits and the manual. */
+	#menu {
+		box-sizing: border-box; width: min(760px, 94vw); max-height: 92vh; overflow: auto; padding: 20px 24px;
+		color: #94b0c2; background: #1a1c2c; border: 2px solid #566c86; border-radius: 6px; font: 15px/1.5 monospace;
+	}
+	#menu::backdrop { background: rgba(26, 28, 44, 0.75); }
+	#menu h2 { margin: 0 0 12px; color: #73eff7; font-size: 20px; }
+	#menu p { margin: 12px 0 0; }
+	#menu b { color: #f4f4f4; }
+	#menu button {
+		font: bold 15px monospace; color: #f4f4f4; background: #333c57; border: 1px solid #566c86; border-radius: 4px;
+		padding: 8px 12px; margin: 0 4px 8px 0; cursor: pointer;
+	}
+	#menu button:hover, #menu button:focus { background: #3b5dc9; outline: 2px solid #73eff7; }
+	#menu.reading #menu-main, #menu:not(.reading) #menu-manual { display: none; }
+	#manual-text { height: calc(92vh - 110px); overflow: auto; outline: none; }
 	/* Touch controls: shown once the page sees a touch, over the screen's left and right edges. */
 	.pad { position: fixed; bottom: 48px; display: none; gap: 4px; z-index: 2; }
 	.pad.on { display: grid; }
@@ -48,23 +64,45 @@
 <div id="acts" class="pad">
 	<button data-c="8">OK</button><button data-c="9">Back</button><button data-c="10">Turn</button><button data-c="11">Tech</button><button data-c="12">Forms</button><button data-c="13">Watch</button>
 </div>
+<dialog id="menu" aria-labelledby="menu-title">
+	<div id="menu-main">
+		<h2 id="menu-title">Cluster Conquerors of SPLORR!!</h2>
+		<div>
+			<button id="menu-close">Back to the Metaphor</button><button id="menu-read">Manual</button><button id="menu-sound" class="sound-label"></button><button id="menu-new">New cluster</button>
+		</div>
+		<p><b>Keys:</b> arrows or numpad move, <b>Enter</b> or <b>Space</b> is OK, <b>Escape</b> goes back, <b>T</b> ends the turn, <b>R</b> tech, <b>P</b> forms, <b>W</b> the Watch, <b>M</b> sound, <b>H</b> this menu. Or click things.</p>
+		<p><b>Gamepad:</b> d-pad or stick moves, A is OK, B goes back, Start ends the turn, Y tech, X forms, LB the Watch, Select this menu.</p>
+		<p>Yer cluster is saved in this browser after every move.</p>
+		<p><b>Credits.</b> By TheGrumpyGameDev, who made the design and every decision. An AI agent (Claude Code) wrote the code, the tests and draft text, and made the sounds in the Anvil, at the author's direction. Tiles: Urizen by vurmux (CC0). Font: DINOBYTE by mby (CC BY 4.0). An homage to Master of Orion (1993), made from nothing.</p>
+	</div>
+	<div id="menu-manual">
+		<button id="menu-back">Back to the menu</button>
+		<div id="manual-text" tabindex="0"></div>
+	</div>
+</dialog>
+<!-- pages:start -->
 <footer>
 	Cluster Conquerors of SPLORR!! by TheGrumpyGameDev. Code made by an AI agent (Claude Code) at the author's direction.
 	Tiles: Urizen by vurmux (CC0). Font: DINOBYTE by mby (CC BY 4.0). Sound made in the Anvil. Feedback by LootLocker.
-	<a href="manual.html" target="_blank">Manual</a> · <a href="#" id="feedback-link">Send feedback (F)</a> · <a href="#" id="sound-link">Sound: on (M)</a> · <a href="#" id="new-cluster">New cluster</a> · <a href="https://thegrumpygamedev.itch.io/">itch.io</a> · <a href="https://playdeezgames.github.io/oeuvre-of-splorr/">more games</a>
+	<a href="manual.html" target="_blank">Manual</a> · <a href="#" id="feedback-link">Send feedback (F)</a> · <a href="#" id="sound-link" class="sound-label"></a> · <a href="#" id="new-cluster">New cluster</a> · <a href="https://thegrumpygamedev.itch.io/">itch.io</a> · <a href="https://playdeezgames.github.io/oeuvre-of-splorr/">more games</a>
 </footer>
+<!-- pages:end -->
 <script src="odin.js"></script>
+<!-- pages:start -->
 <script src="lootlocker.js"></script>
+<!-- pages:end -->
 <script>
 (async function () {
 	const canvas = document.getElementById("screen");
 	const ctx = canvas.getContext("2d");
 
+	// pages:start
 	// Feedback through the shared SPLORR!! LootLocker kit (LootLocker game 109899, set up December 29, 2026).
 	// The key is the public client key, not a secret.
 	const ll = LootLocker({ domain: "https://3n4h98jx.api.lootlocker.io", key: "dev_932f713372414b9dafa574496efb9659", version: "1.0.0", idKey: "ccos-ll-player" });
 	const feedback = ll.feedbackDialog({ game: "Cluster Conquerors of SPLORR!!" });
 	document.getElementById("feedback-link").addEventListener("click", (e) => { e.preventDefault(); feedback.open(); });
+	// pages:end
 
 	const memory = new odin.WasmMemoryInterface();
 	await odin.runWasm("game.wasm", null, {}, memory);
@@ -76,21 +114,22 @@
 
 	// Sound: WAVs made in the Anvil, decoded once the page has an AudioContext. The order matches game.Sfx
 	// (src/game/sounds.odin; 0 is none). The context starts suspended and resumes on the first key or tap.
-	// M or the footer link turns sound off and on; the choice is kept in this browser.
+	// M, the menu or the footer link turns sound off and on; the choice is kept in this browser.
 	const SFX = [null, "blip", "open", "close", "confirm", "turn", "hit", "gavel", "gain", "loss", "win", "lose"];
 	const SFX_GAIN = { blip: 0.18, open: 0.3, close: 0.3, confirm: 0.32 };
 	const SOUND_KEY = "ccos-sound";
 	let soundOn = true;
 	try { soundOn = localStorage.getItem(SOUND_KEY) !== "off"; } catch (e) {}
-	const soundLink = document.getElementById("sound-link");
-	function showSound() { soundLink.textContent = soundOn ? "Sound: on (M)" : "Sound: off (M)"; }
+	function showSound() { document.querySelectorAll(".sound-label").forEach((e) => { e.textContent = soundOn ? "Sound: on (M)" : "Sound: off (M)"; }); }
 	function toggleSound() {
 		soundOn = !soundOn;
 		try { localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (e) {}
 		showSound();
 	}
 	showSound();
-	soundLink.addEventListener("click", (e) => { e.preventDefault(); toggleSound(); });
+	// pages:start
+	document.getElementById("sound-link").addEventListener("click", (e) => { e.preventDefault(); toggleSound(); });
+	// pages:end
 	let audio = null;
 	const buffers = [];
 	function unlockAudio() {
@@ -117,7 +156,7 @@
 	}
 	unlockAudio(); // made early (suspended until a key or tap) so the sounds are decoded by then
 	// The game is saved in localStorage after every move and picked up on the next visit. ?seed=N in the
-	// URL starts (and replaces the save with) that cluster; "New cluster" in the footer starts a fresh one.
+	// URL starts (and replaces the save with) that cluster; "New cluster" in the menu starts a fresh one.
 	const SAVE_KEY = "ccos-save";
 	function saveGame() {
 		try {
@@ -143,18 +182,74 @@
 	function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(saveGame, 300); }
 	window.addEventListener("pagehide", saveGame);
 	const seedParam = new URLSearchParams(location.search).get("seed");
-	if (seedParam !== null || !loadGame()) {
-		const seed = seedParam !== null && /^\d+$/.test(seedParam) ? Number(seedParam) : Math.floor(Math.random() * 2 ** 31);
+	function startCluster(seed) {
 		console.log("cluster seed", seed);
 		ex.platform_start(Math.floor(seed / 2 ** 32), seed % 2 ** 32);
 		saveGame();
 	}
-	document.getElementById("new-cluster").addEventListener("click", (e) => {
-		e.preventDefault();
-		if (!confirm("Start a new cluster? This one will be forgotten.")) return;
-		try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
-		location.href = location.pathname;
+	const freshSeed = () => Math.floor(Math.random() * 2 ** 31);
+	if (seedParam !== null || !loadGame()) startCluster(seedParam !== null && /^\d+$/.test(seedParam) ? Number(seedParam) : freshSeed());
+
+	// The menu. "New cluster" asks once more on its own button, since a sandboxed frame blocks confirm().
+	// The manual is read into a shadow root, so its style stays off the page.
+	const menu = document.getElementById("menu"), newButton = document.getElementById("menu-new");
+	const manualText = document.getElementById("manual-text");
+	let sure = false;
+	function askNew(on) { sure = on; newButton.textContent = on ? "Sure? This one will be forgotten" : "New cluster"; }
+	function openMenu() {
+		askNew(false);
+		menu.classList.remove("reading");
+		if (!menu.open) menu.showModal();
+		document.getElementById("menu-close").focus();
+	}
+	async function readManual() {
+		menu.classList.add("reading");
+		if (!manualText.shadowRoot) {
+			const root = manualText.attachShadow({ mode: "open" });
+			try {
+				const doc = new DOMParser().parseFromString(await (await fetch("manual.html")).text(), "text/html");
+				const style = document.createElement("style"), body = document.createElement("div");
+				style.textContent = doc.querySelector("style").textContent.replace(":root", ":host").replace(/\bbody \{/, ".body {");
+				body.className = "body";
+				doc.querySelectorAll('a[href="index.html"]').forEach((a) => a.remove());
+				body.append(...doc.body.childNodes);
+				root.append(style, body);
+			} catch (e) { root.textContent = "The manual has been misfiled. Try again after a reload."; }
+			root.addEventListener("click", (e) => {
+				const a = e.target.closest("a");
+				if (!a) return;
+				e.preventDefault();
+				root.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView();
+			});
+		}
+		manualText.focus();
+	}
+	document.getElementById("menu-close").addEventListener("click", () => menu.close());
+	document.getElementById("menu-read").addEventListener("click", readManual);
+	document.getElementById("menu-back").addEventListener("click", openMenu);
+	document.getElementById("menu-sound").addEventListener("click", toggleSound);
+	newButton.addEventListener("click", () => {
+		if (!sure) { askNew(true); return; }
+		menu.close();
+		if (seedParam !== null) history.replaceState(null, "", location.pathname);
+		startCluster(freshSeed());
 	});
+	// Up and Down go through the menu's buttons, or scroll the manual.
+	function menuStep(by) {
+		if (menu.classList.contains("reading")) { manualText.scrollBy(0, by * 80); return; }
+		const buttons = [...menu.querySelectorAll("#menu-main button")];
+		buttons[(buttons.indexOf(document.activeElement) + by + buttons.length) % buttons.length].focus();
+	}
+	menu.addEventListener("keydown", (e) => {
+		e.stopPropagation(); // keys in the menu do not reach the game
+		const by = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.code];
+		if (by) { e.preventDefault(); menuStep(by); }
+		else if (e.code === "KeyM" && !e.repeat) toggleSound();
+		else if ((e.code === "KeyH" && !e.repeat) || e.code === "Backspace") { e.preventDefault(); menu.close(); }
+	});
+	// pages:start
+	document.getElementById("new-cluster").addEventListener("click", (e) => { e.preventDefault(); openMenu(); askNew(true); newButton.focus(); });
+	// pages:end
 
 	// game.Command order (src/game/game.odin): North South West East NorthWest NorthEast SouthWest SouthEast
 	// Confirm Cancel EndTurn Research Forms Watch.
@@ -168,7 +263,10 @@
 		Escape: C.CANCEL, Backspace: C.CANCEL, KeyT: C.END_TURN, KeyR: C.RESEARCH, KeyP: C.FORMS, KeyW: C.WATCH,
 	};
 	window.addEventListener("keydown", (e) => {
+		// pages:start
 		if (e.code === "KeyF" && !e.repeat) { e.preventDefault(); feedback.open(); return; }
+		// pages:end
+		if (e.code === "KeyH" && !e.repeat) { e.preventDefault(); openMenu(); return; }
 		if (e.code === "KeyM" && !e.repeat) { e.preventDefault(); toggleSound(); return; }
 		if (!(e.code in KEYS)) return;
 		e.preventDefault();
@@ -183,6 +281,7 @@
 	canvas.addEventListener("pointerdown", (e) => {
 		const r = canvas.getBoundingClientRect();
 		const x = Math.floor((e.clientX - r.left) * W / r.width), y = Math.floor((e.clientY - r.top) * H / r.height);
+		if (x >= ex.platform_menu_x() && y < ex.platform_menu_h()) { e.preventDefault(); openMenu(); return; }
 		if (e.pointerType === "touch" || e.pointerType === "pen") { showPads(); sendPointer(x, y, 2); }
 		else sendPointer(x, y, e.button === 2 ? 1 : 0);
 	});
@@ -212,7 +311,7 @@
 	});
 
 	// Gamepad (standard mapping): d-pad or left stick moves the cursor (diagonals from the stick), A confirm,
-	// B cancel, Y research, X the forms desk, LB the Watch, Start ends the turn. Held directions repeat after 12 frames, then every 6.
+	// B cancel, Y research, X the forms desk, LB the Watch, Start ends the turn, Select the menu. Held directions repeat after 12 frames, then every 6.
 	const pad = { held: -1, frames: 0, buttons: [] };
 	function stickCommand(gp) {
 		const b = (i) => gp.buttons[i] && gp.buttons[i].pressed;
@@ -231,11 +330,17 @@
 		const gp = navigator.getGamepads ? Array.from(navigator.getGamepads()).find((g) => g) : null;
 		if (!gp) return;
 		const d = stickCommand(gp);
-		if (d !== pad.held) { pad.held = d; pad.frames = 0; if (d >= 0) sendCommand(d); }
-		else if (d >= 0 && ++pad.frames >= 12) { pad.frames = 6; sendCommand(d); }
-		[[0, C.CONFIRM], [1, C.CANCEL], [2, C.FORMS], [3, C.RESEARCH], [4, C.WATCH], [9, C.END_TURN]].forEach(([i, c]) => {
+		const move = (c) => { if (!menu.open) sendCommand(c); else menuStep(c === C.N || c === C.W || c === C.NW || c === C.NE ? -1 : 1); };
+		if (d !== pad.held) { pad.held = d; pad.frames = 0; if (d >= 0) move(d); }
+		else if (d >= 0 && ++pad.frames >= 12) { pad.frames = 6; move(d); }
+		const press = (c) => {
+			if (!menu.open) { if (c === null) openMenu(); else sendCommand(c); }
+			else if (c === C.CONFIRM) { if (document.activeElement.tagName === "BUTTON") document.activeElement.click(); }
+			else if (c === C.CANCEL || c === null) menu.close();
+		};
+		[[0, C.CONFIRM], [1, C.CANCEL], [2, C.FORMS], [3, C.RESEARCH], [4, C.WATCH], [8, null], [9, C.END_TURN]].forEach(([i, c]) => {
 			const now = !!(gp.buttons[i] && gp.buttons[i].pressed);
-			if (now && !pad.buttons[i]) sendCommand(c);
+			if (now && !pad.buttons[i]) press(c);
 			pad.buttons[i] = now;
 		});
 	}

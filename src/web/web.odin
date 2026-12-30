@@ -122,6 +122,17 @@ platform_screen_h :: proc "c" () -> i32 {
 	return game.SCREEN_H
 }
 
+// "H: menu" on the screen: the page opens its own menu for a click right of this x and above this y.
+@(export)
+platform_menu_x :: proc "c" () -> i32 {
+	return game.MENU_LINK_X
+}
+
+@(export)
+platform_menu_h :: proc "c" () -> i32 {
+	return game.MENU_LINK_H
+}
+
 // The sound to play since the last call (a game.Sfx, 0 for none), and forgets it.
 @(export)
 platform_sfx :: proc "c" () -> i32 {

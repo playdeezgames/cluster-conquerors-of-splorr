@@ -39,6 +39,12 @@ Odin compiled to `js_wasm32` (stack decided November 10, 2026), a 480 by 270 sof
 - `web/index.html` maps keys (arrows, numpad, Home/End/PgUp/PgDn for diagonals, Enter, Space or 5 to confirm, Escape or Backspace to go back, T to end the turn, M for sound off and on (kept in localStorage as `ccos-sound`), F for feedback), the mouse and touch (pointer events), the gamepad (d-pad or stick, A confirm, B back, Start ends the turn) and the touch pads (a 3 by 3 d-pad with OK in the middle, and OK, Back, Turn; shown on the first touch; on screens under 500 px tall the canvas leaves 108 px each side for them) to those calls. The `Command` order there must match `game.odin`. The footer holds the credits, the AI disclosure, the back links and the "Send feedback" link (LootLocker game 109899, set up December 29, 2026).
 - Layout: the star map is 30 by 20 cells of 12 px at the top left (the galaxy is larger and scrolls with the cursor), the side panel on the right, a three-line news ticker across the bottom.
 
+## OpenGame (since December 30, 2026)
+
+- https://opengame.io/g/j8i6guaztr. `opengame.json` holds the page details; `tools/opengame.sh` builds `build/opengame/`: the shipping build without the parts of `web/index.html` and `web/manual.html` marked `pages:start` to `pages:end` (the footer, LootLocker feedback). Credits, the AI statement and the manual are in the menu (H, gamepad Select, or a click on "H: menu").
+- `tools/make_art.sh` makes `assets/opengame/`: the banner (`tools/make_banner.py`) and five gallery shots (native frames at 4x).
+- `opengame deploy` publishes by itself once review passes: it needs the user's yes every time.
+
 ## Standing rules (full text in the vault's `Home.md`)
 
 - **"Push" means `git push`; "ship" means itch.io.** Do neither unless the user says that word. One ship a day through Coxswain (`ship_today` before, `ship_complete` after); scheduling is not permission.

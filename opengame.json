@@ -1,0 +1,13 @@
+{
+  "title": "Cluster Conquerors of SPLORR!!",
+  "tagline": "Conquer the cluster. Everybody hates you. The Homeowners' Association meets every 25 turns.",
+  "description": "A metaphor about paperwork, in the shape of a turn-based space 4X. Pick a species of animal, survey the stars (some reports are wrong), settle them, and run each colony on five chores: Parking, Fencing, Home Improvement, Lawn Care and Book Club. Send Golf Carts, Pickups and Monster Trucks at one to five rivals who all hate you, and each other. File pacts and threats in writing, frame a neighbour with the Neighbourhood Watch, and answer to the Homeowners' Association, or get elected and rule on every complaint. Four cluster sizes, 20 to 72 stars, and five difficulties. A small cluster takes an evening; it saves in yer browser every move. Mouse, keyboard or gamepad: arrows move, Enter is OK, Esc goes back, T ends the turn, H opens the menu and manual. Made by TheGrumpyGameDev, who made the design and every decision, with an AI agent (Claude Code), which wrote the code and tests, drafted the text and made the sounds and page art at the author's direction.",
+  "genre": "strategy",
+  "kind": "game",
+  "controls": ["keyboard", "mouse", "gamepad"],
+  "players": "single",
+  "build": {
+    "command": "tools/opengame.sh",
+    "output": "build/opengame"
+  }
+}

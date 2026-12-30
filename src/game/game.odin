@@ -998,6 +998,8 @@ research_pointer :: proc(g: ^Game, sx, sy: int) {
 RESEARCH_LINK_Y :: VIEW_H * TILE - 12 // "R: research" and "P: forms" at the foot of the panel
 FORMS_LINK_X :: PANEL_TEXT_X + 9 * GLYPH_W
 WATCH_LINK_Y :: RESEARCH_LINK_Y - 10 // "W: watch" above them
+MENU_LINK_X :: PANEL_TEXT_X + 12 * GLYPH_W // "H: menu", beside the title; the page opens its menu for a click there
+MENU_LINK_H :: 24
 
 // The screens the panel's links work from.
 on_screens :: proc(g: ^Game) -> bool {

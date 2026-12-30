@@ -151,6 +151,7 @@ draw_panel :: proc(f: ^Frame, g: ^Game) {
 	x := PANEL_TEXT_X
 	print(f, "Cluster Conquerors", x, 4, COLOR_CYAN)
 	print(f, "of SPLORR!!", x, 13, COLOR_CYAN)
+	print(f, "H: menu", MENU_LINK_X, 13, COLOR_MID)
 	b: Text
 	add(&b, "Turn ")
 	add_int(&b, g.turn)
